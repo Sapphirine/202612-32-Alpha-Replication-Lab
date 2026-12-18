@@ -1,0 +1,86 @@
+{
+  "checked_on": "2026-12-11",
+  "environment": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "os": "Linux"
+  },
+  "pytest": {
+    "tests": 172,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "offline_runner": {
+    "checked_at": "2026-12-11T23:54:09.086522+00:00",
+    "steps": [
+      {
+        "step": "publication",
+        "exit_code": 0,
+        "log": "local-publication.log"
+      },
+      {
+        "step": "dependencies",
+        "exit_code": 0,
+        "log": "local-dependencies.log"
+      },
+      {
+        "step": "python_syntax",
+        "exit_code": 0,
+        "log": "local-python_syntax.log"
+      },
+      {
+        "step": "tests",
+        "exit_code": 0,
+        "log": "local-tests.log"
+      },
+      {
+        "step": "launcher",
+        "exit_code": 0,
+        "log": "local-launcher.log"
+      }
+    ],
+    "success": true,
+    "live_model_and_cloud_calls": false
+  },
+  "launcher": {
+    "checks": {
+      "actual_http_and_worker_heartbeat": true,
+      "no_unconfigured_execution": true,
+      "port_conflict_avoided": true,
+      "english_application_served": true,
+      "javascript_served": true,
+      "removed_demo_route": true,
+      "listener_preserved": true,
+      "launcher_stopped": true
+    },
+    "passed": 8,
+    "scope": "Real local HTTP and independent worker; no model or cloud call."
+  },
+  "browser": {
+    "checks": {
+      "configuration_and_english_ui": true,
+      "no_manual_template_or_demo": true,
+      "connection_check_is_read_only": true,
+      "duplicate_click_guard": true,
+      "automatic_analysis_and_result": true,
+      "eight_evidence_fields": true,
+      "sixty_months_and_six_downloads": true,
+      "no_fabricated_alpha": true,
+      "mobile_no_page_overflow": true,
+      "late_results_do_not_replace_selected_study": true,
+      "no_javascript_errors": true
+    },
+    "passed": 11,
+    "transport": "DOM plus in-process API bridge; mocked providers",
+    "native_navigation_error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:45125/",
+    "live_model_or_quantconnect": false,
+    "note": "No administrator browser policy was modified. Component shims are test-only, not production code."
+  },
+  "production_file_count_unchanged": 28,
+  "additional_launch_dependency_files_unchanged": 10,
+  "runtime_requirements": "Exact installed pins match; no fresh registry download verified.",
+  "ruff": "Not executed: pinned tool could not be installed from the available package source.",
+  "live_provider_calls_during_cleanup": false,
+  "remote_github_actions": "Not run"
+}

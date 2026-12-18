@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>
+      Alpha Replication Lab | Paper to Research
+    </title>
+    <link href="/assets/styles.css" rel="stylesheet"/>
+    <script defer="" src="/assets/app.js">
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">
+        Alpha Replication Lab
+      </a>
+      <span id="version">
+        AI-required research
+      </span>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">
+          ONE PAPER. ONE RESEARCH WORKFLOW.
+        </p>
+        <h1>
+          From paper to a real-data test.
+        </h1>
+        <p class="lead">
+          Upload Jegadeesh and Titman’s 1993 momentum paper. AI reads and checks the evidence, then the system runs the supported strategy on QuantConnect.
+        </p>
+        <div aria-label="Workflow" class="steps">
+          <span>
+            1   Read the paper
+          </span>
+          <span>
+            2   Verify the rules
+          </span>
+          <span>
+            3   Test in the cloud
+          </span>
+          <span>
+            4   Explain the results
+          </span>
+        </div>
+      </section>
+      <div class="notice error" hidden="" id="global-error" role="alert">
+      </div>
+      <section class="card" id="setup">
+        <div class="section-title">
+          <h2>
+            Start a study
+          </h2>
+          <span class="badge" id="readiness">
+            Checking configuration
+          </span>
+        </div>
+        <div class="notice" hidden="" id="configuration">
+          <strong>
+            Configure both providers in your local .env file.
+          </strong>
+          <p>
+            Set OPENAI_API_KEY, OPENAI_MODEL, QC_ENABLE_CLOUD=true, QC_USER_ID, QC_API_TOKEN, and QC_ORGANIZATION_ID. Restart the launcher after changes. Never paste credentials into this page or share them in Git.
+          </p>
+        </div>
+        <div class="connections">
+          <span id="ai-status">
+            AI: checking
+          </span>
+          <span id="qc-status">
+            QuantConnect: checking
+          </span>
+          <span id="worker-status">
+            Worker: checking
+          </span>
+          <button class="quiet" id="check-qc" type="button">
+            Check QC access
+          </button>
+        </div>
+        <p aria-live="polite" class="small" id="connection-message">
+        </p>
+        <form id="study-form">
+          <label for="paper">
+            Paper PDF
+            <span class="small">
+              Text-based, up to 10 MiB. No templates or demo runs.
+            </span>
+          </label>
+          <input accept="application/pdf,.pdf" id="paper" name="paper" required="" type="file"/>
+          <div class="fields">
+            <label for="start">
+              Evaluation start
+              <input id="start" min="2005-01" required="" type="month" value="2021-01"/>
+            </label>
+            <label for="end">
+              Evaluation end
+              <input id="end" required="" type="month" value="2025-12"/>
+            </label>
+          </div>
+          <p class="small">
+            Historical windows only. At least 12 months to run; at least 60 for inference. The target is the paper’s supported no-gap 6/6 strategy, not arbitrary executable model output.
+          </p>
+          <details>
+            <summary>
+              Fixed research assumptions
+            </summary>
+            <p>
+              Historical NYSE/AMEX common-primary-share universe using provider fundamental records, positive dollar volume, no project count cap or price floor. This is not CRSP share-code equivalence. Full-universe history may require substantial compute.
+            </p>
+            <p>
+              Primary scenarios: 10 bps per traded dollar and 300 bps annual borrowing. Reference-notional monthly spread, not account NAV or CAGR. Missing held-position month-end prices may use the latest available real adjusted
+              close on or before the target date, including multi-session gaps. Stale prices
+              are disclosed valuation proxies and may distort returns and statistical inference.
+              Formation signals still require complete real endpoints. Known delistings,
+              unavailable delisting checks, invalid prices, and unavailable historical prices stop the study.
+            </p>
+            <p>
+              Public FF3 and momentum factors are fetched automatically when available. Missing factors disable factor-alpha inference rather than substituting synthetic values. These modern extensions are separate from the paper’s original tests.
+            </p>
+            <p>
+              AI cannot override unsupported or missing rules. Two automated passes reduce errors but do not guarantee correct interpretation. Original historical-sample replication is not available on this data route.
+            </p>
+          </details>
+          <label class="consent">
+            <input id="consent" required="" type="checkbox"/>
+            <span>
+              I may send this PDF to the configured model provider. I authorize two model requests, public factor retrieval/upload, and automatic submission of one QuantConnect backtest after evidence checks pass. This can incur API charges and consume my cloud resources. No live trades or resource purchases are authorized.
+            </span>
+          </label>
+          <div class="actions">
+            <button disabled="" id="submit" type="submit">
+              Analyze paper &amp; run
+            </button>
+            <span class="small">
+              AI extraction is mandatory. No manual bypass.
+            </span>
+          </div>
+        </form>
+      </section>
+      <section aria-live="polite" class="card" hidden="" id="monitor">
+        <div class="section-title">
+          <h2>
+            Study progress
+          </h2>
+          <span class="badge" id="run-status">
+          </span>
+        </div>
+        <p class="small mono" id="run-identity">
+        </p>
+        <progress aria-label="Study progress" id="progress" max="100" value="0">
+        </progress>
+        <p id="stage-message">
+        </p>
+        <div class="notice error" hidden="" id="run-error">
+        </div>
+        <div class="actions">
+          <button class="secondary" id="stop" type="button">
+            Stop local workflow
+          </button>
+          <button class="secondary" hidden="" id="resume" type="button">
+            Resume safe tracking
+          </button>
+          <a hidden="" id="qc-project" rel="noopener noreferrer" target="_blank">
+            Open in QuantConnect
+          </a>
+        </div>
+        <div class="notice" hidden="" id="recovery">
+          <strong>
+            The outcome of a remote write is uncertain.
+          </strong>
+          <p>
+            No write will be replayed. Check the original project in QC. Matching uses read-only requests.
+          </p>
+          <label for="compile-id">
+            Compile ID, only if requested
+            <input id="compile-id" maxlength="200" type="text"/>
+          </label>
+          <button class="secondary" id="reconcile" type="button">
+            Match existing remote task
+          </button>
+        </div>
+        <p class="small">
+          Stopping this app does not cancel an in-flight provider request or an existing cloud backtest. Stop remote compute in QuantConnect when necessary.
+        </p>
+        <details>
+          <summary>
+            Execution log
+          </summary>
+          <ol class="event-list" id="events">
+          </ol>
+        </details>
+      </section>
+      <section class="card" hidden="" id="analysis">
+        <div class="section-title">
+          <h2>
+            What AI extracted from your paper
+          </h2>
+          <span class="badge">
+            Automated evidence check
+          </span>
+        </div>
+        <h3 id="paper-title">
+        </h3>
+        <p id="paper-question">
+        </p>
+        <details open="">
+          <summary>
+            Method and findings in the paper
+          </summary>
+          <p id="paper-method">
+          </p>
+          <p id="paper-findings">
+          </p>
+          <p class="small" id="paper-sample">
+          </p>
+        </details>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>
+                  Rule
+                </th>
+                <th>
+                  Extracted value
+                </th>
+                <th>
+                  Source evidence
+                </th>
+              </tr>
+            </thead>
+            <tbody id="evidence">
+            </tbody>
+          </table>
+        </div>
+        <p class="small">
+          Quoted text matched its stated PDF page and a second AI pass checked support. This is not human review. Paper findings above are not the outcome of the new test.
+        </p>
+      </section>
+      <section class="card" hidden="" id="results">
+        <div class="section-title">
+          <h2>
+            Real-data research result
+          </h2>
+          <span class="badge">
+            Subsequent sample
+          </span>
+        </div>
+        <h3 id="conclusion">
+        </h3>
+        <p id="interpretation">
+        </p>
+        <p id="alpha-message">
+        </p>
+        <div class="metrics">
+          <div>
+            <span>
+              Mean gross / month
+            </span>
+            <strong id="mean-gross">
+            </strong>
+          </div>
+          <div>
+            <span>
+              Mean primary net / month
+            </span>
+            <strong id="mean-net">
+            </strong>
+          </div>
+          <div>
+            <span>
+              Evaluated months
+            </span>
+            <strong id="month-count">
+            </strong>
+          </div>
+        </div>
+        <h3>
+          Cumulative fixed-notional spread P&amp;L
+        </h3>
+        <svg aria-label="Cumulative gross and primary net spread P and L" id="chart" role="img" viewbox="0 0 900 260">
+        </svg>
+        <p class="small">
+          <span class="legend-gross">
+            Gross
+          </span>
+          <span class="legend-net">
+            Primary net
+          </span>
+          · Sum of monthly spreads, not compounded account equity.
+        </p>
+        <div class="actions" id="downloads">
+        </div>
+        <details>
+          <summary>
+            Monthly values and statistical diagnostics
+          </summary>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>
+                    Month
+                  </th>
+                  <th>
+                    Gross spread
+                  </th>
+                  <th>
+                    Primary net
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="monthly">
+              </tbody>
+            </table>
+          </div>
+          <pre id="statistics"></pre>
+        </details>
+        <div class="notice">
+          <strong>
+            What this does not establish
+          </strong>
+          <p id="scope-warning">
+          </p>
+          <p id="inference-warning">
+          </p>
+        </div>
+      </section>
+      <section class="card">
+        <div class="section-title">
+          <h2>
+            Recent studies
+          </h2>
+          <button class="quiet" id="refresh" type="button">
+            Refresh
+          </button>
+        </div>
+        <div class="history" id="history">
+          <p class="small">
+            No studies yet.
+          </p>
+        </div>
+      </section>
+      <footer>
+        Local-only research software. Mandatory AI analysis, deterministic strategy execution. No automatic claim of true alpha.
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "evaluated_months": 12,
+  "five_scenario_means_within_application_tolerance": true,
+  "tolerance": {
+    "absolute": 1e-09,
+    "relative": 1e-07
+  },
+  "absolute_mean_differences": {
+    "gross": 2.8248993422241853e-10,
+    "low": 1.3998264630776802e-09,
+    "primary": 4.1020093571875194e-11,
+    "high": 1.3812676766256082e-09,
+    "stress": 1.18646062939598e-09
+  },
+  "two_completed_saved_studies_have_identical_monthly_series": true,
+  "cloud_source_files_match_saved_snapshot": true,
+  "live_reexecution": false
+}

@@ -1,0 +1,297 @@
+{
+  "input_archive": "alpha-replication-lab-v0.3.2-ai-qc.zip",
+  "input_sha256": "6feafb2183fd2e4f86e57f57e1cf632e4e1ced4f0dde5098df81b0d251171702",
+  "application_version": "0.3.2+ai.qc",
+  "production_and_install_files": [
+    {
+      "path": ".env.example",
+      "sha256": "0dc741cea7d7d90b141595da819a2c9731d3905bc1a9d81f044d75f2be84f7a6",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": ".python-version",
+      "sha256": "02e735b3dfe1c32833eb550b7ff8ffa17f5f2bc3fa1e7bae61a8f5a3883ce398",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/adapters/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/adapters/database.py",
+      "sha256": "5d9fa2cb4794f9dfbe27ec70fd8ee671e44aad87ee3aea91347b30a7cafc5cd4",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/adapters/factors.py",
+      "sha256": "0edbe028e20e58e70b58b09d282ae32bcef863f0e15c3d11d2596d377bb5ad0e",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/adapters/llm.py",
+      "sha256": "5f47a6b4188653f0b5912ad763090e7bf953bec10fe58f3c39022945d34de00c",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/adapters/pdf_parser.py",
+      "sha256": "da203257802c990e98b6d7c61e60fa9b57bed27ba9520c30d866af541d1613ef",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/adapters/quantconnect.py",
+      "sha256": "2d43413db00944741c5a53af662f2166dd51cdae92a4be24291f33ee30da312f",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/adapters/storage.py",
+      "sha256": "62dd2da6c23339577f72bfe9f22a8b8959114c97cb2f4d81c916bb24e19d0fd0",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/api/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/api/main.py",
+      "sha256": "7747b4968698599b46ece932396c8bfef2f3ddfe06b7b03581859a2ba77c1166",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/config.py",
+      "sha256": "8acf390b0f7f745995d0bd3f16e8e31da243e15eed00844e8da4e907d39170cf",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/domain/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/domain/errors.py",
+      "sha256": "c6a224cd88f31270c50c27d8ea32388ed1aeed2c3f955c6cee5774942f9b6b36",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/domain/models.py",
+      "sha256": "5acbdd112193a377bd7de84e31aadfc264a1bf9c8d2457cf42ab7e29105dcb8b",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/services/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/services/cloud.py",
+      "sha256": "d4fdb05870440c8e88aaeb31e3c700a4879ad160a15e0925af18736ec721930a",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/services/evidence.py",
+      "sha256": "09cede3a8fdcfe4f2fc51b3d2ec2cd3402d74f0da238008b8497f142445670bb",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/services/reporting.py",
+      "sha256": "ebc2aea1b2e0e28c4ff28edb777bb433253943462f447de48437e209ef5ff101",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/services/studies.py",
+      "sha256": "399ad4221cf289af23214a578310f1b4a46274a74183cfd99285499ff3bcb871",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "backend/app/worker.py",
+      "sha256": "3af6bb5eef0385bea501e8070fdb1e76d438d76e9cebe03c58f315c78824b83e",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "contracts/openapi.json",
+      "sha256": "3a9b770d3c4b12969fe85f1d1b7aae0c51961fd64139ed8e24e4979d2a4baf0c",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "contracts/schema.sql",
+      "sha256": "a06bebc3fa07cee2d05ca9abacca51a88b20e08532006384284fd2cfaba221bf",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "frontend/assets/app.js",
+      "sha256": "90f64a7d55eadd96a8fce49decceeeb36002714da3ef61cecc5757321fb99542",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "frontend/assets/styles.css",
+      "sha256": "20f345c0df831d48ddd1678b082bbc0e988de3a086c39c1b87e2cf373fe2da8e",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "frontend/index.html",
+      "sha256": "6db7c02171686045ea350190dd67c3aa82aa4edc955cba8d6991848a17e645a0",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "3d3061e4d9ed2421f45263a6833051a4dfa4eefda544a9d68ce45c7b2143ae19",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "quantconnect/main.py",
+      "sha256": "a82073bfe4e21d15d109334f2fff068224f7a8474771145fbd3711fba505de07",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "quantconnect/momentum_core.py",
+      "sha256": "aec0f4129bc6febb61b3a4f0ee253b6bf0aa1b2b1bce022da0f901e013d526de",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "quantconnect/research_metrics.py",
+      "sha256": "fe14d70b5945fb09ead8314f96362f7d449a6d39324014d0f806b291e0b1e4de",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "requirements-browser.txt",
+      "sha256": "1ad5aa67b428e994a02f6123fd5eca57b3af9c5a0a8aec25184d0c3badee72c6",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "requirements-dev.txt",
+      "sha256": "f3729c06f9f9cc69053da674779aee68e52f91d0dcdb685116878991178bc5c0",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "requirements-lint.txt",
+      "sha256": "491426916fbd3a2e94a21605025140b1513d3503fc1aac088d77a208cc8de85b",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "db1619fa2fe53f0d008ca6590f0252157ab84275176e42ef32f8bf89d3c2b82b",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "run_local.py",
+      "sha256": "296de1c1607c49f96952688bf6699de9e393b00102b71431c064f433610feda4",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "setup.sh",
+      "sha256": "7a4e273563f9778f4a3fe215887ef71a412fbff2967a774f33604de60f584b87",
+      "matches_uploaded_source": true
+    },
+    {
+      "path": "start.sh",
+      "sha256": "d5d90d16aa8994026b2ee01acadfefb43dffffbe8268b3c7175505fd46e0b60f",
+      "matches_uploaded_source": true
+    }
+  ],
+  "production_changed": false,
+  "other_changes": [
+    {
+      "file": ".gitattributes",
+      "change": "added"
+    },
+    {
+      "file": ".github/workflows/ci.yml",
+      "change": "updated"
+    },
+    {
+      "file": ".gitignore",
+      "change": "updated"
+    },
+    {
+      "file": "CHANGELOG.md",
+      "change": "updated"
+    },
+    {
+      "file": "CONTRIBUTING.md",
+      "change": "added"
+    },
+    {
+      "file": "LICENSE_NOTICE.md",
+      "change": "added"
+    },
+    {
+      "file": "QUICKSTART.md",
+      "change": "updated"
+    },
+    {
+      "file": "README.md",
+      "change": "updated"
+    },
+    {
+      "file": "SECURITY.md",
+      "change": "added"
+    },
+    {
+      "file": "backend/tests/support/qc_fixture.py",
+      "change": "updated"
+    },
+    {
+      "file": "backend/tests/test_core.py",
+      "change": "updated"
+    },
+    {
+      "file": "backend/tests/test_publication.py",
+      "change": "added"
+    },
+    {
+      "file": "backend/tests/test_working_release.py",
+      "change": "added"
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "change": "updated"
+    },
+    {
+      "file": "docs/DEVELOPMENT.md",
+      "change": "updated"
+    },
+    {
+      "file": "docs/PUBLISHING.md",
+      "change": "added"
+    },
+    {
+      "file": "docs/RESEARCH_SCOPE.md",
+      "change": "updated"
+    },
+    {
+      "file": "docs/SECURITY.md",
+      "change": "updated"
+    },
+    {
+      "file": "examples/2021_results/README.md",
+      "change": "added"
+    },
+    {
+      "file": "examples/2021_results/portfolio_monthly.csv",
+      "change": "added"
+    },
+    {
+      "file": "examples/2021_results/report.html",
+      "change": "added"
+    },
+    {
+      "file": "examples/2021_results/summary.json",
+      "change": "added"
+    },
+    {
+      "file": "scripts/check_public_repo.py",
+      "change": "added"
+    },
+    {
+      "file": "scripts/verify.py",
+      "change": "updated"
+    }
+  ],
+  "secrets_or_account_values_included": false
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "public-portfolio-example-v1",
+  "provenance": "Sanitized saved output supplied by the user; no new live provider call during repository preparation.",
+  "validation": "Twelve ordered months and all five means checked against saved output; three strategy files match the saved source bundle.",
+  "execution_backend": "quantconnect_cloud",
+  "historical_replication": "NOT_RUN",
+  "evidence_label": "INCONCLUSIVE",
+  "accounting_basis": "fixed_reference_notional_spread_pnl",
+  "plan": {
+    "start_month": "2021-01",
+    "end_month": "2021-12",
+    "formation_months": 6,
+    "holding_months": 6,
+    "gap_months": 0,
+    "quantiles": 10,
+    "universe": "NYSE_AMEX_common",
+    "universe_cap": 0,
+    "minimum_price": 0.0,
+    "minimum_eligible_assets": 30,
+    "primary_cost_bps": 10.0,
+    "annual_borrow_bps": 300.0,
+    "held_price_policy": "last_observed_close",
+    "terminal_policy": "halt",
+    "minimum_inference_months": 60
+  },
+  "statistics": {
+    "ARL.FF3.Status": "INSUFFICIENT_DATA",
+    "ARL.FF3_MOM.Status": "INSUFFICIENT_DATA",
+    "ARL.FilledEndpoints": 14,
+    "ARL.HAC12.Status": "INSUFFICIENT_DATA",
+    "ARL.HAC3.Status": "INSUFFICIENT_DATA",
+    "ARL.HeldPricePolicy": "last_observed_close",
+    "ARL.Mean.gross": 0.018289528532489937,
+    "ARL.Mean.high": 0.014338968868732323,
+    "ARL.Mean.low": 0.01566030643350687,
+    "ARL.Mean.primary": 0.015329972042313239,
+    "ARL.Mean.stress": 0.01280637706353937,
+    "ARL.MeanTest.Status": "INSUFFICIENT_DATA",
+    "ARL.MeanTurnover": 0.6606687823872762,
+    "ARL.Months": 12.0,
+    "ARL.Terminals": 0.0,
+    "ARL.UniverseMin": 1292.0
+  },
+  "limitations": [
+    "Only 12 evaluation months; the predeclared 60-month inference gate was not met. Alpha was not computed, not zero.",
+    "This is a subsequent-sample implementation with provider-specific universe and return conventions, not original-sample CRSP replication.",
+    "Fourteen carried endpoint valuations include warmup and may affect return timing, volatility and inference.",
+    "Costs are scenarios. These spreads are not funded-account returns, compounded NAV, CAGR or proof of true alpha.",
+    "Re-running was not part of the repository cleanup. Saved data consistency does not certify provider-data quality or original model reasoning.",
+    "Account/project/backtest/study/model-response identities, paper text, source quotes, raw factors and security data are excluded."
+  ]
+}

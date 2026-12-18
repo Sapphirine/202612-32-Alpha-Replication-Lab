@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Alpha Replication Lab — Saved 2021 example</title>
+<style>body{font:16px/1.6 system-ui;max-width:900px;margin:40px auto;padding:20px;color:#172b3a}table{border-collapse:collapse;width:100%}th,td{text-align:left;border-bottom:1px solid #ccc;padding:8px}.notice{border:1px solid #888;padding:18px}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
+<body><p>ALPHA REPLICATION LAB / SAVED PORTFOLIO EXAMPLE</p><h1>2021 subsequent-sample test</h1>
+<div class="notice"><strong>Insufficient statistical evidence</strong><p>Saved user-supplied results, not a new run. Twelve evaluation months do not meet the predeclared sixty-month inference gate. Risk-adjusted alpha is unavailable, not zero.</p></div>
+<h2>Portfolio means</h2><p>Mean gross / month: <strong>1.829%</strong><br>Mean primary net / month: <strong>1.533%</strong><br>Evaluated months: 12</p><h2>Monthly spreads</h2><p>Fixed reference notional; do not interpret cumulative sums as compounded NAV or CAGR.</p><table><thead><tr><th>Month</th><th>Gross</th><th>Primary net</th></tr></thead><tbody><tr><td>2021-01</td><td>-1.2227%</td><td>-1.5135%</td></tr><tr><td>2021-02</td><td>-1.2936%</td><td>-1.5920%</td></tr><tr><td>2021-03</td><td>-0.9375%</td><td>-1.2418%</td></tr><tr><td>2021-04</td><td>1.2482%</td><td>0.9544%</td></tr><tr><td>2021-05</td><td>4.7682%</td><td>4.4683%</td></tr><tr><td>2021-06</td><td>4.8075%</td><td>4.5122%</td></tr><tr><td>2021-07</td><td>-6.5958%</td><td>-6.8950%</td></tr><tr><td>2021-08</td><td>1.3357%</td><td>1.0355%</td></tr><tr><td>2021-09</td><td>6.1409%</td><td>5.8452%</td></tr><tr><td>2021-10</td><td>2.5601%</td><td>2.2706%</td></tr><tr><td>2021-11</td><td>5.9432%</td><td>5.6525%</td></tr><tr><td>2021-12</td><td>5.1932%</td><td>4.8996%</td></tr></tbody></table><h2>Declared plan</h2><pre>{
+  &quot;start_month&quot;: &quot;2021-01&quot;,
+  &quot;end_month&quot;: &quot;2021-12&quot;,
+  &quot;formation_months&quot;: 6,
+  &quot;holding_months&quot;: 6,
+  &quot;gap_months&quot;: 0,
+  &quot;quantiles&quot;: 10,
+  &quot;universe&quot;: &quot;NYSE_AMEX_common&quot;,
+  &quot;universe_cap&quot;: 0,
+  &quot;minimum_price&quot;: 0.0,
+  &quot;minimum_eligible_assets&quot;: 30,
+  &quot;primary_cost_bps&quot;: 10.0,
+  &quot;annual_borrow_bps&quot;: 300.0,
+  &quot;held_price_policy&quot;: &quot;last_observed_close&quot;,
+  &quot;terminal_policy&quot;: &quot;halt&quot;,
+  &quot;minimum_inference_months&quot;: 60
+}</pre><h2>Saved statistics</h2><pre>{
+  &quot;ARL.FF3.Status&quot;: &quot;INSUFFICIENT_DATA&quot;,
+  &quot;ARL.FF3_MOM.Status&quot;: &quot;INSUFFICIENT_DATA&quot;,
+  &quot;ARL.FilledEndpoints&quot;: 14,
+  &quot;ARL.HAC12.Status&quot;: &quot;INSUFFICIENT_DATA&quot;,
+  &quot;ARL.HAC3.Status&quot;: &quot;INSUFFICIENT_DATA&quot;,
+  &quot;ARL.HeldPricePolicy&quot;: &quot;last_observed_close&quot;,
+  &quot;ARL.Mean.gross&quot;: 0.018289528532489937,
+  &quot;ARL.Mean.high&quot;: 0.014338968868732323,
+  &quot;ARL.Mean.low&quot;: 0.01566030643350687,
+  &quot;ARL.Mean.primary&quot;: 0.015329972042313239,
+  &quot;ARL.Mean.stress&quot;: 0.01280637706353937,
+  &quot;ARL.MeanTest.Status&quot;: &quot;INSUFFICIENT_DATA&quot;,
+  &quot;ARL.MeanTurnover&quot;: 0.6606687823872762,
+  &quot;ARL.Months&quot;: 12.0,
+  &quot;ARL.Terminals&quot;: 0.0,
+  &quot;ARL.UniverseMin&quot;: 1292.0
+}</pre><h2>Limits and provenance</h2><p>Only 12 evaluation months; the predeclared 60-month inference gate was not met. Alpha was not computed, not zero.</p><p>This is a subsequent-sample implementation with provider-specific universe and return conventions, not original-sample CRSP replication.</p><p>Fourteen carried endpoint valuations include warmup and may affect return timing, volatility and inference.</p><p>Costs are scenarios. These spreads are not funded-account returns, compounded NAV, CAGR or proof of true alpha.</p><p>Re-running was not part of the repository cleanup. Saved data consistency does not certify provider-data quality or original model reasoning.</p><p>Account/project/backtest/study/model-response identities, paper text, source quotes, raw factors and security data are excluded.</p></body></html>

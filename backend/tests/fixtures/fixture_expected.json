@@ -1,0 +1,45 @@
+{
+  "purpose": "Hand-computed test oracle; not a real market backtest.",
+  "formation_months": 2,
+  "holding_months": 2,
+  "min_eligible_assets": 10,
+  "cost_bps": 10,
+  "annual_borrow_bps": 300,
+  "rf": 0,
+  "end_policy": "continuing_no_forced_liquidation",
+  "warmup_formation_month": "2020-03",
+  "formal_results": [
+    {
+      "month": "2020-04",
+      "gross_spread": 0,
+      "traded_notional": 1,
+      "borrow_cost": 0,
+      "net_scenario_spread": -0.001,
+      "target_positions": {}
+    },
+    {
+      "month": "2020-05",
+      "gross_spread": 0.05,
+      "traded_notional": 2,
+      "borrow_cost": 0.0025,
+      "net_scenario_spread": 0.0455,
+      "target_positions": {
+        "A": 1,
+        "J": -1
+      }
+    },
+    {
+      "month": "2020-06",
+      "gross_spread": 0.03,
+      "traded_notional": 0.05,
+      "borrow_cost": 0.0025,
+      "net_scenario_spread": 0.02745,
+      "target_positions": {
+        "A": 1,
+        "J": -1
+      }
+    }
+  ],
+  "evidence_label": "ILLUSTRATIVE_ONLY",
+  "inference_status": "INSUFFICIENT_DATA"
+}
